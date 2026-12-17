@@ -1,0 +1,6 @@
+{
+  "name": "Ghost PDF",
+  "description": "Local-first PDF workspace for browser-side document preview, interactive watermark detection simulation, text editing preview, handwriting overlays, and OCR review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

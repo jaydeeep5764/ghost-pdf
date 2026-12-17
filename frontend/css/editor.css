@@ -1,0 +1,410 @@
+/* Ghost PDF — PDF Viewer, Text Layer, Editor Inspector, Handwriting & OCR */
+
+.viewer-toolbar {
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0 14px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.viewer-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.viewer-page-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-jump-input {
+  width: 44px;
+  height: 28px;
+  padding: 2px 6px;
+  text-align: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.zoom-readout {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Viewer Body: Thumbnails Rail + Scrollable Canvas Stage */
+.viewer-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.thumbnails-rail {
+  width: 148px;
+  flex-shrink: 0;
+  background: var(--bg-surface-muted);
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.thumbnails-rail.hidden {
+  display: none;
+}
+
+.thumb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.thumb-item:hover {
+  background: var(--bg-surface-hover);
+}
+
+.thumb-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.thumb-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+.thumb-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* PDF Canvas Stage */
+.pdf-stage-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pdf-page-frame {
+  position: relative;
+  background: #ffffff;
+  box-shadow: var(--shadow-page);
+  border-radius: 2px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.pdf-render-canvas {
+  display: block;
+}
+
+/* PDF.js Interactive Text Layer */
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.pdf-text-item {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: 0% 0%;
+  cursor: text;
+  border-radius: 2px;
+  transition: background-color 100ms ease;
+}
+
+.pdf-text-item:hover {
+  background: rgba(79, 70, 229, 0.14);
+}
+
+.pdf-text-item.is-selected {
+  background: rgba(79, 70, 229, 0.25);
+  outline: 1.5px solid var(--accent);
+}
+
+/* HTML Canvas Overlay for Selections, Visual Replacements & Handwriting */
+.pdf-overlay-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pdf-overlay-canvas.is-interactive {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* Editor Tabs */
+.editor-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface-muted);
+}
+
+.editor-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.editor-tab-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.editor-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.editor-tab-btn.active {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Editor Property Grid */
+.prop-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.style-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.style-toggle-btn {
+  flex: 1;
+  min-height: 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.style-toggle-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.style-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Live Visual Replacement Preview Box */
+.replacement-preview-box {
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: #0f172a;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Handwriting Presets */
+.hw-preset-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.hw-preset-card {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.hw-preset-card:hover {
+  background: var(--bg-surface-hover);
+}
+
+.hw-preset-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hw-preset-sample {
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.hw-preset-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.font-hand-script {
+  font-family: 'Caveat', cursive;
+}
+.font-hand-ink {
+  font-family: 'Kalam', cursive;
+}
+.font-hand-print {
+  font-family: 'Patrick Hand', cursive;
+}
+
+.ink-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ink-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ink-swatch.active {
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+/* OCR List */
+.ocr-block-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ocr-block-item {
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ocr-block-item:hover {
+  background: var(--bg-surface-hover);
+}
+
+.ocr-block-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ocr-block-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ocr-block-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Applied Edits Queue */
+.edits-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edits-queue-item {
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.edits-queue-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,89 @@
+/* Ghost PDF — Responsive Breakpoints */
+
+@media (max-width: 1120px) {
+  .dashboard-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-inspector-pane {
+    width: 320px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    width: 256px !important;
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar-backdrop {
+    display: block;
+  }
+
+  .app-shell.sidebar-collapsed .brand-wordmark,
+  .app-shell.sidebar-collapsed .nav-label,
+  .app-shell.sidebar-collapsed .sidebar-footer,
+  .app-shell.sidebar-collapsed .brand-link {
+    display: flex;
+  }
+
+  .studio-workspace {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .studio-viewer-pane {
+    min-height: 460px;
+  }
+
+  .studio-inspector-pane {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    overflow: visible;
+  }
+
+  .thumbnails-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .topbar-doc-divider,
+  .topbar-doc-status {
+    display: none;
+  }
+
+  .page-container {
+    padding: 16px;
+  }
+
+  .btn-ghost span {
+    display: none;
+  }
+}
